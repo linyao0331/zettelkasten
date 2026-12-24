@@ -1,0 +1,72 @@
+/* 卡片內容用楷體（像手寫的卡），操作介面用系統黑體。顏色只在這裡定義。 */
+@font-face{font-family:"WenKai";src:url(fonts/wenkai-tc.woff2);font-display:swap}
+@font-face{font-family:"WenKai";src:url(fonts/wenkai-latin.woff2);font-display:swap;unicode-range:U+20-7E,U+A0-FF}
+:root{color-scheme:light dark;
+ --bg:light-dark(#d5dfe9,#131b27);--card:light-dark(#fcfdff,#202b3b);--ink:light-dark(#1c2c44,#e5ecf5);--mute:light-dark(#4d5b73,#a2afc1);
+ --accent:light-dark(#28497c,#a8c4ec);--on:light-dark(#fff,#13233b);--line:light-dark(#a03c26,#f09a82);
+ --tint:color-mix(in srgb,var(--ink) 9%,transparent);--edge:color-mix(in srgb,var(--ink) 16%,transparent);
+ --lift:0 1px 1px light-dark(#1c2c441f,#0006),0 10px 24px -8px light-dark(#1c2c4438,#0009);
+ --hand:"WenKai","Kaiti TC",serif;--row:32px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Noto Sans TC",sans-serif;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+main{max-width:600px;margin:0 auto;padding:20px 20px 116px}
+h1{font-size:26px;line-height:1.3;font-weight:700;margin:4px 0 16px}h2{font-size:16px;font-weight:700;margin:32px 0 10px}p{margin:8px 0}
+a{color:inherit}
+
+button,.btn{font:inherit;font-weight:600;color:var(--ink);background:var(--tint);border:0;border-radius:23px;padding:10px 18px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.main{background:var(--accent);color:var(--on)}
+button.plain{background:none;padding-inline:10px;color:var(--mute)}button.danger{color:var(--line)}
+button:active,.btn:active{opacity:.75}button:disabled{opacity:.35}
+:focus-visible{outline:3px solid var(--line);outline-offset:2px}
+input,textarea{font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:0;border-radius:10px;padding:11px 14px;width:100%;min-height:48px;box-shadow:inset 0 0 0 1px var(--edge)}
+input:focus,textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--accent)}::placeholder{color:var(--mute);opacity:1}
+label{display:block;font-weight:600;margin:24px 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;align-items:center}.grow{flex:1 1 170px}
+.note{color:var(--mute);font-size:15px}.over{color:var(--line);font-weight:600}
+.alert{margin:0 0 18px;color:var(--line);font-weight:600}
+
+/* 導覽 */
+nav{position:fixed;z-index:2;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr 84px 1fr 1fr;align-items:center;background:var(--card);box-shadow:0 -1px 0 var(--edge);padding:4px max(6px,calc(50vw - 300px)) 6px}
+nav a{display:grid;justify-items:center;gap:1px;color:var(--mute);text-decoration:none;font-size:13px;padding:7px 0 5px}
+nav a[aria-current]{color:var(--accent);font-weight:700}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current] svg{stroke-width:2.3}
+nav button{background:var(--accent);color:var(--on);padding:0;height:52px;justify-self:stretch;border-radius:26px}
+
+/* 卡片：畫面上唯一有重量的東西 */
+.card{background:var(--card);border-radius:4px;box-shadow:var(--lift);margin:0 0 18px}
+.card header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 20px;padding:16px 0 8px;border-bottom:1.5px solid var(--line)}
+.card header b{font:400 30px/1 var(--hand)}.card header span{color:var(--mute);font-size:14px}.id{text-decoration:none}
+.card .text,.card textarea{font:19px/var(--row) var(--hand);padding:10px 20px 18px}
+.card .text{white-space:pre-wrap;min-height:calc(var(--row)*4)}
+.card textarea{display:block;height:calc(var(--row)*12 + 12px);padding:6px 20px;border-radius:0 0 4px 4px;resize:none;box-shadow:none;background:repeating-linear-gradient(transparent 0 calc(var(--row) - 1px),var(--tint) calc(var(--row) - 1px) var(--row)) 0 6px local}
+.card footer{margin:0 20px;padding:10px 0 14px;border-top:1px solid var(--edge);color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.fresh{animation:drop .45s cubic-bezier(.2,.9,.3,1)}@keyframes drop{from{transform:translateY(-56px) rotate(-1.5deg);opacity:0}}}
+.turn{display:flex;justify-content:space-between;margin:-10px -10px 4px}
+
+/* 抽屜：卡片前後疊著，只露出上緣 */
+.list{display:grid;margin-top:14px}h2+.list{margin-top:0}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;width:100%;min-height:62px;padding:13px 16px 21px;margin:0;border-radius:9px 9px 4px 4px;background:var(--card);color:var(--ink);text-align:start;text-decoration:none;font-weight:400;box-shadow:0 -1px 0 var(--edge),0 -5px 10px -6px light-dark(#1c2c4430,#0008)}
+.item b{font:400 19px/1.4 var(--hand);color:var(--line);min-width:34px}
+.item span{font:17px/1.5 var(--hand);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.item.full span{display:block;white-space:pre-wrap}.item small{grid-column:2;color:var(--mute);font-size:14px;margin-top:2px}
+.list>*+*,.list>*+*>.item:first-child{margin-top:-4px}.list>*>.item:first-child{margin-top:0}
+.list>:last-child,.list>:last-child>.item:last-child{border-radius:9px 9px 4px 4px}
+.d1{padding-inline-start:36px}.d2{padding-inline-start:56px}.d3{padding-inline-start:76px}
+.list>.topic+.topic,.list>*+.topic{margin-top:18px}
+.picked{position:relative;background:var(--card);padding:0 16px 18px;margin-top:-8px}
+
+/* 紙條：靈感、讀書筆記 */
+.slips{background:var(--card);border-radius:10px;padding:0 16px}
+.box{padding:14px 0 6px}.box+.box{border-top:1px solid var(--edge)}
+.box p{white-space:pre-wrap;font:18px/1.6 var(--hand);margin:4px 0}.box .row{margin:4px -10px 0;gap:0}.box .when{color:var(--mute);font-size:14px}.box button{background:none;padding-inline:10px;color:var(--accent)}.box button.plain{color:var(--mute)}
+.box.quote{border-inline-start:2px solid var(--line);padding:0 0 0 14px;margin:0 0 18px}
+.capture{position:relative}.capture textarea{padding-bottom:58px;display:block;resize:none}.capture button{position:absolute;inset:auto 8px 8px auto;min-height:42px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tabs{gap:22px;margin:-6px 0 12px}.tabs a{background:none;border-radius:0;border-bottom:2px solid transparent;padding:4px 0;color:var(--mute)}.tabs a[aria-current]{color:var(--ink);border-color:var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center}.count{font-size:15px;color:var(--mute);display:flex;align-items:center;margin:0 0 12px}
+.count i{width:16px;height:22px;border-radius:2px;margin-inline-end:-5px;box-shadow:0 0 0 1px var(--mute);background:var(--bg);rotate:6deg}.count i.on{background:var(--accent);box-shadow:0 0 0 1px var(--bg)}.count i:nth-of-type(3){margin-inline-end:10px}
+.steps{display:flex;gap:18px;list-style:none;padding:0;margin:0 0 18px;color:var(--mute);font-size:15px}.steps [aria-current]{color:var(--ink);font-weight:700;box-shadow:0 2px 0 var(--line)}
+#file{position:absolute;opacity:0;width:1px;min-height:0;height:1px;padding:0}label.btn{margin:8px 0}#file:focus-visible+label{outline:3px solid var(--line);outline-offset:2px}
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);width:min(88vw,380px);padding:22px;box-shadow:var(--lift)}dialog::backdrop{background:#0007}dialog button{width:100%;margin-top:8px}dialog p{margin:0 0 14px}
+#toast{position:fixed;z-index:3;inset:14px 20px auto;margin:auto;width:fit-content;max-width:440px;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:22px;padding:10px 20px;text-align:center;font-size:15px}#toast:empty{display:none}
+.quiet{background:none;color:var(--mute);padding-inline:10px}

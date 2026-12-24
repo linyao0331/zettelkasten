@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<!-- 只准連回自己：卡片不會被送到任何地方 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#d5dfe9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131b27" media="(prefers-color-scheme: dark)">
+<title>卡片盒</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main"></main>
+<nav id="nav" aria-label="主選單">
+  <a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></svg>今天</a>
+  <a href="#box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM6 11V7.5h12V11M8 7.5V4h8v3.5M10 15.5h4"/></svg>卡片盒</a>
+  <button id="write" type="button">寫卡</button>
+  <a href="#sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V20"/></svg>書目</a>
+  <a href="#backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M4 16v4h16v-4"/></svg>備份</a>
+</nav>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
